@@ -1,19 +1,19 @@
 
 # Swiggy Restaurant & Cuisine Intelligence Dashboard
 
-An end-to-end, high-performance Power BI analytics platform built using a custom Star Schema to evaluate restaurant density, cost-to-rating distributions, and multi-valued cuisine performance across Indian markets.
+A Power BI report built on a star schema, covering restaurant density, cost against rating, and cuisine performance across Indian cities.
 
 ---
 
-## Key Highlights & Features
+## What it does
 
-* **Star Schema Architecture**: Configured a normalized dimensional model featuring a bridge table to resolve many-to-many (`M:N`) relationships between restaurants and multi-valued cuisine listings[cite: 1, 2].
-* **Bi-Directional Cross Filtering**: Enabled seamless global filtering across dimensions so selecting any cuisine dynamically recalculates city density and price segment metrics in real time[cite: 1, 2].
-* **Two-Page Executive Blueprint**:
-  * **Page 1 (Executive Overview)**: High-level market concentration, city rankings, price tier distribution, and top-level KPIs[cite: 1, 3].
-  * **Page 2 (Cuisine Intelligence & Value Matrix)**: Rating vs. cost scatter quadrant analysis, market share breakdowns, and an interactive restaurant performance leaderboard with conditional status formatting[cite: 1, 3].
-* **Custom Brand Palette**: Styled with a bespoke 8-color theme palette aligned with Swiggy's brand identity (`#FC8019`, `#002B49`, `#11999E`)[cite: 1].
-* **Custom DAX KPI Engine**: Engineered dedicated business logic for active outlet volumes, rating distributions, and high-value outlet categorizations[cite: 1, 3].
+* **Star schema**: a dimensional model with a bridge table, so a restaurant listing several cuisines resolves cleanly instead of fanning out.
+* **Bi-directional cross filtering**: picking a cuisine updates city density and price-segment measures across the page.
+* **Two pages**:
+  * **Page 1 (Executive Overview)**: High-level market concentration, city rankings, price tier distribution, and top-level KPIs.
+  * **Page 2 (Cuisine Intelligence & Value Matrix)**: Rating vs. cost scatter quadrant analysis, market share breakdowns, and an interactive restaurant performance leaderboard with conditional status formatting.
+* **Theme**: an 8-colour palette matching Swiggy's brand (`#FC8019`, `#002B49`, `#11999E`).
+* **DAX measures**: active outlet counts, rating distributions, and high-value outlet flags.
 
 ---
 
@@ -46,26 +46,26 @@ An end-to-end, high-performance Power BI analytics platform built using a custom
 
 ### Relationship Configuration
 1. **`swiggy` $\leftarrow$ `Dim_City`**: `1:Many` single direction on `city`.
-2. **`swiggy` $\leftrightarrow$ `Bridge_Restaurant_Cuisine` $\leftrightarrow$ `Dim_Cuisine`**: `1:Many` with **Bi-directional Cross Filtering (`Both`)** to handle multi-valued cuisine text arrays cleanly without duplication errors[cite: 1, 2].
+2. **`swiggy` $\leftrightarrow$ `Bridge_Restaurant_Cuisine` $\leftrightarrow$ `Dim_Cuisine`**: `1:Many` with **Bi-directional Cross Filtering (`Both`)** to handle multi-valued cuisine text arrays cleanly without duplication errors.
 
 ---
 
 ## Executive Dashboard Pages
 
-### 📄 Page 1: Executive Overview & Market Density
-* **KPI Ribbon**: Quick visibility into Total Outlets, Average Rating, Avg Cost for Two, and Total Rated Outlets[cite: 1, 3].
-* **Top 10 Cities Concentration**: Horizontal bar visualization showing top market presence[cite: 1, 3].
-* **Price Tier Segmentation**: Categorized cost metrics into *Budget ($\le$ ₹200)*, *Mid-Range (₹201–₹400)*, and *Premium (> ₹400)* tiers[cite: 1].
-* **Header Slicers**: Instant filtering by city dropdowns and numeric rating sliders[cite: 1, 3].
+### Page 1: Executive Overview & Market Density
+* **KPI Ribbon**: Quick visibility into Total Outlets, Average Rating, Avg Cost for Two, and Total Rated Outlets.
+* **Top 10 Cities Concentration**: Horizontal bar visualization showing top market presence.
+* **Price Tier Segmentation**: Categorized cost metrics into *Budget ($\le$ ₹200)*, *Mid-Range (₹201–₹400)*, and *Premium (> ₹400)* tiers.
+* **Header Slicers**: Instant filtering by city dropdowns and numeric rating sliders.
 
-### 📄 Page 2: Cuisine Intelligence & Value Matrix
-* **Rating vs. Cost Value Matrix**: Scatter graph using median reference lines (₹250 cost / 3.9 rating) to segment outlets into four distinct performance quadrants[cite: 1, 3]:
+### Page 2: Cuisine Intelligence & Value Matrix
+* **Rating vs. Cost Value Matrix**: Scatter graph using median reference lines (₹250 cost / 3.9 rating) to segment outlets into four distinct performance quadrants:
   * **Sweet Spot**: High Rating / Low Cost
   * **Premium Dining**: High Rating / High Cost
   * **Mass Budget**: Low Rating / Low Cost
   * **Value at Risk**: Low Rating / High Cost
-* **Cuisine Share Treemap & Bar Chart**: Multi-valued cuisine distribution powered by the bridge model[cite: 1, 2, 3].
-* **Performance Leaderboard**: High-density table featuring background conditional formatting (`#2ECC71` for top tier, `#E74C3C` for low tier)[cite: 1, 3].
+* **Cuisine Share Treemap & Bar Chart**: Multi-valued cuisine distribution powered by the bridge model.
+* **Performance Leaderboard**: High-density table featuring background conditional formatting (`#2ECC71` for top tier, `#E74C3C` for low tier).
 
 ---
 
